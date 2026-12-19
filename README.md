@@ -1,4 +1,3 @@
-
 # 🎵 HitRadio
 
 ![Banner](previews/HitRadio.gif)
@@ -9,29 +8,32 @@
 ![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
 ![Code Style](https://img.shields.io/badge/Code_Style-Prettier-ff69b4?style=for-the-badge&logo=prettier)
 
-HitRadio is a Discord bot that plays non-stop Hits from the HitRadio Radio Station. The bot is built using JavaScript and leverages the Discord.js library to deliver a seamless music streaming experience.
+HitRadio is a 24/7 Discord radio bot that streams non-stop hits from **HitRadio Maroc** into voice channels. Built with Node.js, `discord.js` v14, and `@discordjs/voice` (with DAVE E2EE support).
+
+> Looking for the older Python version? It is archived on the `python-legacy` branch.
 
 ## 🚀 Features
 
-- **24/7 Streaming**: Continuous Hits from HitRadio.
-- **High Quality Audio**: Uses `sodium-native` for optimal performance.
-- **Easy Control**: Interactive **Stop Button** 🛑 and slash commands.
-- **Auto Reconnection**: Automatically rejoins if the stream or connection drops.
-- **Custom Status**: Rotates through artist names and updates.
+- **24/7 Streaming**: Continuous live audio from HitRadio Maroc.
+- **Shared Audio Pipeline**: Uses a single shared `AudioPlayer` and one FFmpeg (`libopus`) process across all servers to keep CPU, RAM, and bandwidth low.
+- **Resilient Auto-Reconnect**: FFmpeg inline HTTP reconnect flags, exponential backoff on voice drops, proper kick/move detection, and automatic channel restore on restart (via SQLite).
+- **Easy Control**: Interactive **Stop Radio** 🛑 button and slash commands.
+- **Owner Telemetry**: Private `/stats` dashboard with live refresh button, restricted to the bot owner.
+- **Custom Status**: Rotates through artists and shows automatically.
+- **Daily Log Rotation**: Writes dated logs under `logs/` and automatically prunes files older than 14 days.
 
 ## 🛠️ Installation
 
 ### Prerequisites
 
-- **Node.js v20.0.0** or higher
-- **npm** (Node Package Manager)
-- **FFmpeg** (Required for audio processing)
+- **Node.js v20.19+** (v22+ recommended)
+- **npm**
+- **FFmpeg** (with `libopus` support recommended)
 
 ### Linux (Ubuntu/Debian) Requirements
-If running on Linux, you must install build tools for the encryption libraries:
 ```bash
 sudo apt-get update
-sudo apt-get install -y build-essential python3 libtool automake autoconf ffmpeg
+sudo apt-get install -y build-essential python3 ffmpeg
 ```
 
 ### Steps
@@ -44,23 +46,25 @@ sudo apt-get install -y build-essential python3 libtool automake autoconf ffmpeg
 
 2. **Install dependencies:**
    ```bash
-   npm install
+   npm ci --omit=dev
    ```
 
 3. **Create a `.env` file:**
    ```env
    DISCORD_TOKEN=your_bot_token
+   # Optional: overrides ownerId in config.json for /stats
+   BOT_OWNER_ID=your_discord_user_id
    ```
 
 4. **Configure the bot (Optional):**
-   Edit `config.json` to customize the status messages or radio URL.
+   Edit `config.json` to customize status messages, status interval, radio stream URL, or `ownerId`.
 
 5. **Run the bot:**
    ```bash
-   # For development
+   # Development
    node hitradio.js
 
-   # For production (recommended)
+   # Production (recommended)
    pm2 start hitradio.js --name hitradio
    ```
 
@@ -68,11 +72,12 @@ sudo apt-get install -y build-essential python3 libtool automake autoconf ffmpeg
 
 - **/play** - 🎶 Start playing the radio in your voice channel.
 - **/stop** - 🛑 Stop the radio and leave the channel.
-- **/ping** - 🏓 Check the bot's latency.
+- **/ping** - 🏓 Check WebSocket and roundtrip latency.
 - **/uptime** - ⏱️ Check how long the bot has been running.
 - **/info** - ℹ️ Get information about the bot.
 - **/vote** - 🗳️ Get voting and invite links.
 - **/help** - ❓ List all available commands.
+- **/stats** - 📊 View real-time bot telemetry *(Owner only)*.
 
 ## 🤝 Contribution
 
@@ -80,9 +85,9 @@ We welcome contributions! Feel free to fork this project, submit issues, or crea
 
 1. Fork the repository.
 2. Create a new branch (`git checkout -b feature-branch`).
-3. Commit your changes.
-4. Push to the branch.
-5. Create a new Pull Request.
+3. Run `npm run lint` to verify code style.
+4. Commit and push your changes.
+5. Open a Pull Request.
 
 ## 📜 License
 
