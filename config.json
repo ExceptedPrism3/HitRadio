@@ -16,5 +16,6 @@
     "Morphine"
   ],
   "statusInterval": 30,
-  "radioUrl": "https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3"
+  "radioUrl": "https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3",
+  "ownerId": "403667971089760257"
 }

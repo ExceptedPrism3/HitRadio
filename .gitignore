@@ -3,6 +3,9 @@
 .env.local
 .env.*.local
 
+# Local SSH helper (server IPs + private key paths)
+ssh.command
+
 # Dependencies
 node_modules/
 npm-debug.log*

@@ -7,6 +7,6 @@ module.exports = {
         .setDescription('🛑 Stop the radio and leave the voice channel.'),
     async execute(interaction) {
         const player = new Player(interaction);
-        player.leaveChannel();
+        await player.leaveChannel();
     },
 };
